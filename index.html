@@ -305,6 +305,7 @@ body.m-safe #side,body.m-safe #sideBtn,body.m-safe #sideP,body.m-safe #sideBtnP,
 #jumpBtn{margin-left:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer;color:#6b7280;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 #jumpBtn.on{background:#1f2937;color:#fff;border-color:#1f2937}
 @media (max-width:900px){#side.open,#sideP.open{background:#fff!important;backdrop-filter:none!important}body:has(#side.open) #info,body:has(#sideP.open) #info{display:none}}
+.mk{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff!important}.mk.town{color:#374151!important;font-weight:500!important}.mk.chome{color:#4b5563!important;font-size:10.5px!important;font-weight:500!important}body.m-safe .mk,body.m-org .mk{color:#111!important}
 #bgBtn,#h3dBtn{display:none;margin-left:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer;color:#6b7280;box-shadow:0 1px 4px rgba(0,0,0,.12)}#bgBtn.on,#h3dBtn.on{background:#1f2937;color:#fff;border-color:#1f2937}body.m-power #bgBtn,body.m-org #bgBtn,body.m-heat #h3dBtn{display:inline-block}
 .kcard{margin:6px 0 4px}.kcard .kh{font-weight:700;font-size:13px;margin:4px 0 2px;display:flex;align-items:baseline;gap:8px}.kcard .kh span{font-weight:400;color:#6b7280;font-size:11.5px}.kcard .kcap{font-size:11px;color:#6b7280;margin:0 0 5px}.kcard .kr{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:7px;cursor:pointer;font-size:12px;line-height:1.35;border:1px solid transparent}.kcard .kr:hover{background:#f3f4f6}.kcard .kr.on{background:#fff7ed;border-color:#f59e0b}.kcard .kr.nk{cursor:default}.kcard .kr i{flex:none;width:4px;align-self:stretch;border-radius:2px}.kcard .kt{flex:1}.kp{color:#6b7280;font-size:11px}.kcard .kn,.kfocus .kn{flex:none;font-size:11px;color:#374151;background:#f3f4f6;border-radius:6px;padding:0 6px}.ka{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 6px 10px}.ka button,.kall{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;cursor:pointer}.ka button:hover,.kall:hover{background:#111827;color:#fff;border-color:#111827}.kall{display:block;margin:8px 0 2px;width:100%;font-weight:600}
 .kfocus{border:2px solid #111827;border-radius:10px;padding:7px 9px;margin:0 0 8px;background:#fff;font-size:12.5px}.kfocus small{display:block;color:#6b7280;font-size:10.5px;margin-bottom:2px}.kfocus .ka{margin:6px 0 0}
@@ -369,7 +370,7 @@ body.m-power #side,body.m-power #sideBtn{display:none!important}
 <div class="cap" id="d3N" style="display:none;margin:0"></div>
 <div class="srow" id="d3R"><button data-r="l" title="左に回す">↺ 回す</button><button data-r="r" title="右に回す">回す ↻</button><button data-r="0">全体に戻す</button><span class="hint3"></span></div>
 <input id="sQ" type="hidden"><button id="sGo" hidden></button>
-<div class="srow" id="sOpts"><label><input type="checkbox" id="sBase" checked> <span style="color:#b91c1c">●</span>暴力団の拠点</label><label><input type="checkbox" id="sPol" checked> <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:50%;width:15px;height:15px;font-size:9.5px;line-height:15px;text-align:center;font-weight:700">交</span>交番・警察署</label><label><input type="checkbox" id="sSch" checked> <span style="display:inline-block;background:#16a34a;color:#fff;border-radius:50%;width:15px;height:15px;font-size:9.5px;line-height:15px;text-align:center;font-weight:700">学</span>暴排条例の規制区域（学校から200m）</label></div>
+<div class="srow" id="sOpts"><label><input type="checkbox" id="sHeat" checked> <span style="display:inline-block;width:15px;height:11px;border-radius:2px;background:linear-gradient(90deg,#fee391,#ec7014,#8c2d04)"></span>犯罪件数の色分け（東京都）</label><label><input type="checkbox" id="sBase" checked> <span style="color:#b91c1c">●</span>暴力団の拠点</label><label><input type="checkbox" id="sPol" checked> <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:50%;width:15px;height:15px;font-size:9.5px;line-height:15px;text-align:center;font-weight:700">交</span>交番・警察署</label><label><input type="checkbox" id="sSch" checked> <span style="display:inline-block;background:#16a34a;color:#fff;border-radius:50%;width:15px;height:15px;font-size:9.5px;line-height:15px;text-align:center;font-weight:700">学</span>暴排条例の規制区域（学校から200m）</label></div>
 <div id="safeSel"></div></div><div id="safeB"></div></div><div id="d3L"></div>
 
 <script>/**
@@ -1914,7 +1915,7 @@ window.KCM_areaOrgs=function(lv,code){
   const MAX=40;
   for(const r of rows.slice(0,MAX)){
     const c=r.k>=0?chainNo1(r.k):[];const anc=c.slice(0,-1).map(k=>O[k][0]);
-    h+='<div class="kr'+(r.k>=0&&SO===r.k?' on':'')+(r.k<0?' nk':'')+'"'+(r.k>=0?' data-ko="'+r.k+'"':'')+'><i style="background:'+oc(r.f)+'"></i><span class="kt">'+(r.f&&(!anc.length||on(anc[0])!==on(r.f))&&r.f!==r.name?'<span class="kp">'+oesc(r.f)+' › </span>':'')+(anc.length?'<span class="kp">'+anc.map(oesc).join(' › ')+' › </span>':'')+'<b>'+oesc(r.name)+'</b></span><span class="kn">'+r.n+'</span></div>';
+    h+='<div class="kr'+(r.k>=0&&SO===r.k?' on':'')+(r.k<0?' nk':'')+'"'+(r.k>=0?' data-ko="'+r.k+'"':'')+'><i style="background:'+oc(r.f)+'"></i><span class="kt">'+(r.f&&!/記載なし/.test(r.f)&&(!anc.length||on(anc[0])!==on(r.f))&&on(r.f)!==on(r.name)?'<span class="kp">'+oesc(r.f)+' › </span>':'')+(anc.length?'<span class="kp">'+anc.map(oesc).join(' › ')+' › </span>':'')+'<b>'+oesc(r.name)+'</b></span><span class="kn">'+r.n+'</span></div>';
     if(r.k>=0&&SO===r.k)h+='<div class="ka"><button data-kgo="tree" data-ko="'+r.k+'">組織図で見る</button><button data-kgo="list" data-ko="'+r.k+'">一覧で見る</button><button data-kfx="1">× 輪を消す</button></div>';
   }
   if(rows.length>MAX)h+='<p class="kcap">ほか'+(rows.length-MAX)+'組織</p>';
@@ -2224,7 +2225,7 @@ async function d3Set(on){
   $('sMet').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===SMET);b.disabled=on&&b.dataset.v==='rate';});
   ['sPol','sSch'].forEach(i=>$(i).disabled=on);sVis();yrShow();
 }
-function sVis(){const v=window.KCM_MODE==='safe';['cr-city','cr-town','cr-chome','cr-hl'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',v&&!D3.on?'visible':'none');});if(map.getLayer('cr-3d'))map.setLayoutProperty('cr-3d','visibility',D3.on?'visible':'none');sBases();}
+function sVis(){const v=window.KCM_MODE==='safe';const hm=!document.getElementById('sHeat')||document.getElementById('sHeat').checked;['cr-city','cr-town','cr-chome','cr-hl'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',v&&!D3.on&&(hm||id==='cr-hl')?'visible':'none');});if(map.getLayer('cr-3d'))map.setLayoutProperty('cr-3d','visibility',D3.on?'visible':'none');sBases();}
 // 年のスライダー（平面でも3Dでも使える）
 function yrShow(){const r=$('sYr'),y=D3.yr;r.value=Math.min(4,y);r.disabled=$('sPlay').disabled=!!SCAT;$('sYrT').textContent=SYEAR===5&&!D3.play?YRS[5]:(2021+(D3.on?Math.round(Math.min(4,y)):Math.min(4,SYEAR)))+'年';const no=$('d3N');const tx=(D3.on?'柱の高さと色＝犯罪件数（東京23区）。薄い柱は件数が少ない町丁。':'')+(SCAT||y>=1.5&&!(SYEAR<2&&!D3.on)?'':'突出している中央区八重洲1丁目は、大半が詐欺として記録された件数（2021年は1,889件のうち1,879件）。');if(no.textContent!==tx)no.textContent=tx;no.style.display=tx?'':'none';}
 function d3Stop(){if(D3.play){cancelAnimationFrame(D3.play);D3.play=null;$('sPlay').textContent='▶';}}
@@ -2278,11 +2279,12 @@ function sInit(){
   map.addLayer({id:'cr-hl',type:'line',source:'city',filter:['==',['slice',['get','w'],0,2],'13'],layout:{visibility:'none'},paint:{'line-color':'#111','line-width':['case',['boolean',['feature-state','sh'],false],3,0]}});
   map.addSource('pol',{type:'geojson',data:{type:'FeatureCollection',features:POL.filter(p=>p[2]<=6).map(p=>({type:'Feature',properties:{k:p[2],n:p[3]},geometry:{type:'Point',coordinates:[p[0],p[1]]}}))}});
   mkIcons();
-  map.addLayer({id:'pol-pt',type:'symbol',source:'pol',minzoom:9,layout:{visibility:'none','icon-image':['step',['zoom'],['match',['get','k'],[1,2,3],'ic-sho-S','ic-ko-S'],13.5,['match',['get','k'],[1,2,3],'ic-sho-L','ic-ko-L']],'icon-allow-overlap':true,'icon-ignore-placement':true,'symbol-sort-key':['match',['get','k'],[1,2,3],2,1]}});
+  map.addLayer({id:'pol-pt',type:'symbol',source:'pol',minzoom:9,layout:{visibility:'none','icon-image':['step',['zoom'],['match',['get','k'],[1,2,3],'ic-sho-S','ic-ko-S'],13.5,['match',['get','k'],[1,2,3],'ic-sho-L','ic-ko-L']],'icon-size':['interpolate',['linear'],['zoom'],9,['match',['get','k'],[1,2,3],1,.5],11.5,['match',['get','k'],[1,2,3],1,.7],13.4,['match',['get','k'],[1,2,3],1,.85],13.5,1],'icon-allow-overlap':true,'icon-ignore-placement':true,'symbol-sort-key':['match',['get','k'],[1,2,3],2,1]}});
   map.addSource('schools',{type:'geojson',data:{type:'FeatureCollection',features:SCH.filter(s=>ZK(s[2])).map(s=>({type:'Feature',properties:{k:s[2]},geometry:{type:'Point',coordinates:[s[0],s[1]]}}))}});
   map.addLayer({id:'sch-zone',type:'circle',source:'schools',minzoom:11,layout:{visibility:'none'},paint:{'circle-color':'#16a34a','circle-opacity':.11,'circle-stroke-color':'#15803d','circle-stroke-width':.7,'circle-stroke-opacity':.55,'circle-radius':['interpolate',['exponential',2],['zoom'],11,3.22,19,825]}});
   map.addLayer({id:'sch-pt',type:'symbol',source:'schools',minzoom:12,layout:{visibility:'none','icon-image':['step',['zoom'],'ic-gaku-S',14.5,'ic-gaku-L'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
-  const TA=window.KCM_TOWNA||{};const bp=[];for(const r of (window.KCM_RECS||[])){const a=TA[r.t]||(r.c&&TA[r.c.slice(0,9)]);if(a)bp.push({type:'Feature',properties:{f:r.f},geometry:{type:'Point',coordinates:[a[0],a[1]]}});}
+  const TA=window.KCM_TOWNA||{};const bpm={};for(const r of (window.KCM_RECS||[])){const t=r.t||(r.c?r.c.slice(0,9):'');const a=TA[t];if(!a)continue;const k=a[0]+','+a[1];const v=bpm[k]||(bpm[k]={a,t,n:0,o:[]});v.n++;if(v.o.length<5)v.o.push((r.f&&!/記載なし/.test(r.f)&&r.o.replace(/^.{1,3}代目/,'')!==r.f?r.f+' › ':'')+r.o);}
+  const bp=Object.values(bpm).map(v=>({type:'Feature',properties:{t:v.t,n:v.n,o:v.o.join('\n')},geometry:{type:'Point',coordinates:[v.a[0],v.a[1]]}}));
   map.addSource('crbase',{type:'geojson',data:{type:'FeatureCollection',features:bp}});BP=bp.map(f=>f.geometry.coordinates);
   map.addLayer({id:'cr-base',type:'circle',source:'crbase',layout:{visibility:'none'},paint:{'circle-color':'#b91c1c','circle-radius':['interpolate',['linear'],['zoom'],8,5,12,8,15,12],'circle-stroke-color':'#fff','circle-stroke-width':2}});
   const met=document.getElementById('sMet'),cat=document.getElementById('sCat'),yr=document.getElementById('sYear');
@@ -2292,6 +2294,7 @@ function sInit(){
   cat.addEventListener('change',()=>{SCAT=+cat.value;d3Stop();if(SCAT&&SYEAR!==4){SYEAR=4;yr.value='4';}D3.yr=SYEAR;sApply();yrShow();if(D3.on)d3Go(700);});
   yr.addEventListener('change',()=>{SYEAR=+yr.value;d3Stop();if(SYEAR!==4&&SCAT){SCAT=0;cat.value='0';}D3.yr=SYEAR;sApply();yrShow();if(D3.on)d3Go(700);});
   ['sBase','sSch','sPol'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{sBases();map.triggerRepaint();}));
+  document.getElementById('sHeat').addEventListener('change',()=>{sVis();});
   const B=document.getElementById('safeB');
   B.addEventListener('mouseover',e=>{if(innerWidth<=900)return;const r=e.target.closest('[data-w]');sHover(r?r.dataset.w:null);});
   B.addEventListener('mouseleave',()=>sHover(null));
@@ -2301,6 +2304,11 @@ function sInit(){
   document.getElementById('sInfo').addEventListener('click',()=>{const n=document.getElementById('sNote');if(n){n.classList.toggle('on');n.scrollIntoView({block:'nearest'});}});
   map.on('contextmenu',e=>{e.preventDefault&&e.preventDefault();goPoint(e.lngLat.lng,e.lngLat.lat,'地図で指定した地点');});
   const zp=new maplibregl.Popup({closeButton:true,maxWidth:'280px'});
+  // 拠点の点：触れると組織名、押すとその町を選んで情報欄に組織の一覧
+  const bpop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:10,maxWidth:'300px'});
+  map.on('mousemove','cr-base',e=>{if(TOUCH)return;const q=e.features[0].properties;map.getCanvas().style.cursor='pointer';bpop.setLngLat(e.features[0].geometry.coordinates).setHTML('<b>暴力団の拠点 '+q.n+'件</b><br>'+String(q.o).split('\n').map(sesc).join('<br>')+(q.n>5?'<br>ほか'+(q.n-5)+'件':'')+'<br><span style="color:#6b7280;font-size:11px">押すと情報欄に組織の一覧</span>').addTo(map);});
+  map.on('mouseleave','cr-base',()=>{bpop.remove();map.getCanvas().style.cursor='';});
+  map.on('click','cr-base',e=>{if(D3.on)return;const t=String(e.features[0].properties.t);bpop.remove();setTimeout(()=>{if(byCode.town&&byCode.town[t])KirinMap.select('town',t,false);else{const w=t.slice(0,5);if(byCode.city[w])KirinMap.select('city',w,false);}setTimeout(()=>{const k=document.querySelector('#safeB .kcard');if(k)k.scrollIntoView({block:'start',behavior:'smooth'});},120);},0);});
   map.on('click','sch-zone',e=>{const k=e.features[0].properties.k;zp.setLngLat(e.lngLat).setHTML('<b>暴排条例の規制区域（目安）</b><br>'+(SCHN[k]||'学校')+'から半径200m。東京都の条例では、この範囲で暴力団事務所を新しく開いたり運営したりできません。2011年10月より前からある事務所は対象外。').addTo(map);});
   map.on('click','pol-pt',e=>{const q=e.features[0].properties;zp.setLngLat(e.lngLat).setHTML('<b>'+sesc(q.n)+'</b><br>'+(POLN[q.k]||'')+'（2012年時点の位置）').addTo(map);});
   map.on('mouseenter','sch-zone',()=>map.getCanvas().style.cursor='help');map.on('mouseleave','sch-zone',()=>map.getCanvas().style.cursor='');
